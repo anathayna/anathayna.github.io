@@ -9,6 +9,8 @@ const I = (lvl) => "  ".repeat(lvl);
 const code = (lines) =>
   `<div class="code">${lines.map((l) => `<div class="ln">${l === "" ? " " : l}</div>`).join("")}</div>`;
 
+const age = Math.floor((Date.now() - new Date(PROFILE.birthday)) / (365.25 * 24 * 3600 * 1000));
+
 /* ===== arquivos ===== */
 const FILES = [
   { id: "home", name: "home.tsx", lang: "TypeScript JSX", icon: ["devicon-react-original", "#61dafb"], render: renderHome },
@@ -364,7 +366,6 @@ function print(html) {
 const COMMANDS = {
   help: () =>
     print(`comandos: <b>whoami</b> · <b>ls</b> · <b>open &lt;arquivo&gt;</b> · <b>contato</b> · <b>stack</b> · <b>tema</b> · <b>date</b> · <b>clear</b>`),
-  whoami: () => print(`${esc(PROFILE.name)} — ${esc(PROFILE.role)} · ${esc(PROFILE.location)}`),
   ls: () => print(FILES.map((x) => `<a href="#${x.id}" style="color:${x.icon[1]}">${esc(x.name)}</a>`).join("&nbsp;&nbsp;")),
   open: (arg) => {
     const x = FILES.find((y) => y.id === arg || y.name === arg || y.name.startsWith(arg || "§"));
@@ -482,6 +483,7 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("hashchange", () => openFile(location.hash.slice(1) || "home", { push: false }));
 
 /* ===== início ===== */
+$("#age").textContent = age;
 try { const th = localStorage.getItem("theme"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
 if (window.innerWidth < 760) document.body.classList.add("term-hidden");
 buildExtensions();
