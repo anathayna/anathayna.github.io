@@ -11,236 +11,195 @@ const code = (lines) =>
 
 const age = Math.floor((Date.now() - new Date(PROFILE.birthday)) / (365.25 * 24 * 3600 * 1000));
 
+/* ===== idioma ===== */
+const LANGS = ["pt", "en"];
+function detectLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(q)) return q;
+  try { const saved = localStorage.getItem("lang"); if (LANGS.includes(saved)) return saved; } catch (e) {}
+  return (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+}
+let LANG = detectLang();
+const L = () => CONTENT[LANG];
+const U = () => CONTENT[LANG].ui;
+
 /* ===== arquivos ===== */
 const FILES = [
-  { id: "home", name: "home.tsx", lang: "TypeScript JSX", icon: ["devicon-react-original", "#61dafb"], render: renderHome },
-  { id: "sobre", name: "sobre.md", lang: "Markdown", icon: ["devicon-markdown-original", "#519aba"], render: renderSobre },
-  { id: "experiencia", name: "experiencia.json", lang: "JSON", icon: ["devicon-json-plain", "#cbcb41"], render: renderExperiencia },
-  { id: "projetos", name: "projetos.swift", lang: "Swift", icon: ["devicon-swift-plain", "#f05138"], render: renderProjetos },
-  { id: "stack", name: "stack.dart", lang: "Dart", icon: ["devicon-dart-plain", "#00b4ab"], render: renderStack },
-  { id: "formacao", name: "formacao.yml", lang: "YAML", icon: ["devicon-yaml-plain", "#cb6fd6"], render: renderFormacao },
-  { id: "contato", name: "contato.css", lang: "CSS", icon: ["devicon-css3-plain", "#42a5f5"], render: renderContato },
-  { id: "readme", name: "README.md", lang: "Markdown", icon: ["devicon-markdown-original", "#75beff"], render: renderReadme },
+  { id: "home", lang: "TypeScript JSX", icon: ["devicon-react-original", "#61dafb"], render: renderHome },
+  { id: "sobre", lang: "Markdown", icon: ["devicon-markdown-original", "#519aba"], render: renderSobre },
+  { id: "experiencia", lang: "JSON", icon: ["devicon-json-plain", "#cbcb41"], render: renderExperiencia },
+  { id: "projetos", lang: "Swift", icon: ["devicon-swift-plain", "#f05138"], render: renderProjetos },
+  { id: "stack", lang: "Dart", icon: ["devicon-dart-plain", "#00b4ab"], render: renderStack },
+  { id: "formacao", lang: "YAML", icon: ["devicon-yaml-plain", "#cb6fd6"], render: renderFormacao },
+  { id: "contato", lang: "CSS", icon: ["devicon-css3-plain", "#42a5f5"], render: renderContato },
+  { id: "readme", lang: "Markdown", icon: ["devicon-markdown-original", "#75beff"], render: renderReadme },
 ];
 const byId = Object.fromEntries(FILES.map((x) => [x.id, x]));
+const fname = (id) => L().files[id];
+const slug = (id, lang = LANG) => CONTENT[lang].files[id].split(".")[0].toLowerCase();
+/* aceita #about e #sobre, #projects e #projetos… */
+function idFromSlug(sl) {
+  sl = (sl || "").toLowerCase();
+  for (const lg of LANGS) for (const x of FILES) if (slug(x.id, lg) === sl || x.id === sl) return x.id;
+  return "home";
+}
 const iconHTML = (file) => `<i class="ficon ${file.icon[0]}" style="color:${file.icon[1]}"></i>`;
 const LANG_ICONS = {
   Flutter: ["devicon-flutter-plain", "#42a5f5"], Swift: ["devicon-swift-plain", "#f05138"],
   Python: ["devicon-python-plain", "#ffd43b"], C: ["devicon-c-plain", "#659ad2"],
-  "C#": ["devicon-csharp-plain", "#a179dc"], IA: ["devicon-jupyter-plain", "#f37626"],
+  "C#": ["devicon-csharp-plain", "#a179dc"], IA: ["devicon-jupyter-plain", "#f37626"], AI: ["devicon-jupyter-plain", "#f37626"],
 };
 const langIcon = (tag) => (LANG_ICONS[tag] ? `<i class="${LANG_ICONS[tag][0]}" style="color:${LANG_ICONS[tag][1]}"></i>` : "");
 
 /* ===== renderizadores ===== */
-const HERO_LANGS = [
-  ["devicon-flutter-plain", "#42a5f5", "Flutter"], ["devicon-dart-plain", "#00b4ab", "Dart"],
-  ["devicon-swift-plain", "#f05138", "Swift"], ["devicon-kotlin-plain", "#a97bff", "Kotlin"],
-  ["devicon-firebase-plain", "#ffca28", "Firebase"], ["devicon-datadog-plain", "#9e6bdc", "Datadog"],
-  ["devicon-githubactions-plain", "#4fc1ff", "CI/CD"], ["devicon-claude-plain", "#d97757", "Claude Code"],
-];
+const HERO_LANGS = ["Flutter", "Dart", "Swift", "Kotlin", "Firebase", "Datadog", "CI/CD", "Claude Code & MCPs"];
+
 function renderHome() {
+  const u = U();
   return `
   <div class="welcome">
     <div class="welcome-hero">
-      <img class="avatar" src="${PROFILE.avatar}" alt="Foto de Ana Thayna" width="132" height="132" onerror="this.style.opacity=0" />
+      <img class="avatar" src="${PROFILE.avatar}" alt="${esc(PROFILE.name)}" width="132" height="132" onerror="this.style.opacity=0" />
       <div>
-        <p class="c">// olá, mundo! 🌻</p>
+        <p class="c">${esc(u.hello)}</p>
         <h1>${esc(PROFILE.name)}</h1>
-        <p class="role"><span class="k">const</span> <span class="v">role</span> <span class="p">=</span> <span class="s">"Mobile Developer · Flutter &amp; iOS"</span><span class="p">;</span></p>
-        <p class="muted">7 anos criando apps nativos e multiplataforma usados por milhões de pessoas.</p>
+        <p class="role"><span class="k">const</span> <span class="v">role</span> <span class="p">=</span> <span class="s">"${esc(u.roleLine)}"</span><span class="p">;</span></p>
+        <p class="muted">${esc(u.intro)}</p>
         <div class="hero-links">
           <a class="btn primary" href="${PROFILE.links.linkedin}" target="_blank" rel="noopener"><i class="devicon-linkedin-plain"></i> LinkedIn</a>
           <a class="btn" href="${PROFILE.links.github}" target="_blank" rel="noopener"><i class="devicon-github-original"></i> GitHub</a>
         </div>
-        <div class="hero-langs" aria-label="Linguagens">
-          ${HERO_LANGS.map(([cls, col, name]) => `<i class="${cls}" style="color:${col}" title="${name}"></i>`).join("")}
+        <div class="hero-langs" aria-label="Stack">
+          ${HERO_LANGS.map((nm) => `<i class="${STACK_ICONS[nm][0]}" style="color:${STACK_ICONS[nm][1]}" title="${esc(nm)}"></i>`).join("")}
         </div>
       </div>
     </div>
     <div class="welcome-grid">
       <div>
-        <h3>Começar</h3>
+        <h3>${esc(u.start)}</h3>
         <ul class="wl">
-          <li><a href="#projetos">${iconHTML(byId.projetos)} Ver projetos</a></li>
-          <li><a href="#experiencia">${iconHTML(byId.experiencia)} Experiência</a></li>
-          <li><a href="#sobre">${iconHTML(byId.sobre)} Sobre mim</a></li>
-          <li><a href="#contato">${iconHTML(byId.contato)} Falar comigo</a></li>
+          ${u.startLinks.map(([id, label]) => `<li><a href="#${slug(id)}">${iconHTML(byId[id])} ${esc(label)}</a></li>`).join("")}
         </ul>
-        <h3>Recentes</h3>
+        <h3>${esc(u.recent)}</h3>
         <ul class="wl recent">
-          <li><span>TotalPass</span> <span class="muted">~/2025/mobile-dev-pleno</span></li>
-          <li><span>enjoei</span> <span class="muted">~/2020-2025/ios</span></li>
-          <li><span>Senac</span> <span class="muted">~/ciencia-da-computacao</span></li>
+          ${u.recentItems.map(([a, b]) => `<li><span>${esc(a)}</span> <span class="muted">${esc(b)}</span></li>`).join("")}
         </ul>
       </div>
       <div>
-        <h3>Em números</h3>
+        <h3>${esc(u.numbers)}</h3>
         <div class="stats">
-          <div><b>2M+</b><span>usuários ativos no app que desenvolvo</span></div>
-          <div><b>80+</b><span>entregas em produção na TotalPass</span></div>
-          <div><b>7</b><span>anos de mobile</span></div>
+          ${u.stats.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}
         </div>
-        <h3>Dica</h3>
-        <p class="muted small">Use <kbd>Ctrl</kbd>+<kbd>P</kbd> para abrir arquivos e digite <code>help</code> no terminal.</p>
+        <h3>${esc(u.tip)}</h3>
+        <p class="muted small">${u.tipText}</p>
       </div>
     </div>
   </div>`;
 }
 
 function renderSobre() {
-  const H = (x) => h(x);
-  return code([
-    H("# Olá, eu sou a Ana 👋"),
-    "",
-    c("> ") + v("Mobile Developer · Flutter & iOS (Swift) · São Paulo, Brasil"),
-    "",
-    "Sou desenvolvedora mobile com 7 anos de experiência em apps nativos iOS (Swift) e multiplataforma (Flutter/Dart), usados por milhões de pessoas.",
-    "",
-    "Hoje desenvolvo de ponta a ponta um app com mais de 2 milhões de usuários ativos, com foco em engajamento e retenção. Antes, atuei em fluxos centrais de um e-commerce com mais de 180 mil usuários ativos.",
-    "",
-    H("## Além do código"),
-    "",
-    p("- ") + "Participo das decisões de produto e de arquitetura: análises de impacto, métricas e documentação",
-    p("- ") + "Trabalho perto de design, produto e back-end",
-    p("- ") + "Uso IA no dia a dia e na rotina do time (code review automático no CI, ferramentas para agentes), sempre com olhar crítico",
-    p("- ") + "Sou formada em Ciência da Computação e estudo ética e segurança em IA",
-    "",
-    H("## O que me move"),
-    "",
-    p("- ") + "Multidisciplinaridade e aprender sobre áreas diferentes",
-    p("- ") + k("STEAM") + " e o quanto ela pode promover pluralidade e inclusão na tecnologia",
-    p("- ") + "design enthusiast · post-it lover 🌻",
-    "",
-    H("## Voluntariado"),
-    "",
-    p("- ") + k("**Hamburgada do Bem**") + " (2025) · time de recreação com crianças",
-    p("- ") + k("**ICPC · XXIV Maratona de Programação**") + " (2019) · organização e suporte",
-    p("- ") + k("**Projeto Transformando Vidas**") + " (2018–2020) · direitos humanos, sustentabilidade e educação",
-  ]);
+  const a = L().about;
+  const out = [h(a.title), "", c("> ") + v(a.tagline), ""];
+  a.intro.forEach((par) => out.push(esc(par), ""));
+  a.sections.forEach(([title, items]) => {
+    out.push(h(title), "");
+    items.forEach((it) => out.push(p("- ") + esc(it)));
+    out.push("");
+  });
+  out.push(h(a.volunteerTitle), "");
+  a.volunteer.forEach(([name, rest]) => out.push(p("- ") + k(`**${name}**`) + " " + esc(rest)));
+  return code(out);
 }
 
 function renderExperiencia() {
-  const L = [p("[")];
-  EXPERIENCE.forEach((e, i) => {
-    L.push(I(1) + p("{"));
-    L.push(I(2) + v('"empresa"') + p(": ") + s(`"${e.company}"`) + p(","));
-    L.push(I(2) + v('"cargo"') + p(": ") + s(`"${e.role}"`) + p(","));
-    L.push(I(2) + v('"periodo"') + p(": ") + s(`"${e.period}"`) + p(","));
-    L.push(I(2) + v('"resumo"') + p(": ") + s(`"${e.summary}"`) + p(","));
+  const exp = L().experience, K = L().expKeys;
+  const out = [p("[")];
+  exp.forEach((e, i) => {
+    out.push(I(1) + p("{"));
+    out.push(I(2) + v(`"${K[0]}"`) + p(": ") + s(`"${e.company}"`) + p(","));
+    out.push(I(2) + v(`"${K[1]}"`) + p(": ") + s(`"${e.role}"`) + p(","));
+    out.push(I(2) + v(`"${K[2]}"`) + p(": ") + s(`"${e.period}"`) + p(","));
+    out.push(I(2) + v(`"${K[3]}"`) + p(": ") + s(`"${e.summary}"`) + p(","));
     if (e.highlights.length) {
-      L.push(I(2) + v('"destaques"') + p(": ["));
-      e.highlights.forEach((x, j) => L.push(I(3) + s(`"${x}"`) + (j < e.highlights.length - 1 ? p(",") : "")));
-      L.push(I(2) + p("],"));
+      out.push(I(2) + v(`"${K[4]}"`) + p(": ["));
+      e.highlights.forEach((x, j) => out.push(I(3) + s(`"${x}"`) + (j < e.highlights.length - 1 ? p(",") : "")));
+      out.push(I(2) + p("],"));
     }
-    L.push(I(2) + v('"stack"') + p(": [") + e.stack.map((x) => s(`"${x}"`)).join(p(", ")) + p("]"));
-    L.push(I(1) + p(i < EXPERIENCE.length - 1 ? "}," : "}"));
+    out.push(I(2) + v(`"${K[5]}"`) + p(": [") + e.stack.map((x) => s(`"${x}"`)).join(p(", ")) + p("]"));
+    out.push(I(1) + p(i < exp.length - 1 ? "}," : "}"));
   });
-  L.push(p("]"));
-  return code(L);
+  out.push(p("]"));
+  return code(out);
 }
 
 function renderProjetos() {
+  const pr = L().projects, u = U();
   const head = code([
     k("import") + " " + t("Foundation"),
     "",
-    c("/// Alguns projetos que construí — no trabalho e na faculdade."),
-    k("struct") + " " + t("Projeto") + p(": ") + t("Identifiable") + p(" {"),
-    I(1) + k("let") + " " + v("nome") + p(": ") + t("String"),
+    c(u.projectsComment),
+    k("struct") + " " + t("Project") + p(": ") + t("Identifiable") + p(" {"),
+    I(1) + k("let") + " " + v("name") + p(": ") + t("String"),
     I(1) + k("let") + " " + v("stack") + p(": [") + t("String") + p("]"),
     p("}"),
     "",
-    k("let") + " " + v("projetos") + p(": [") + t("Projeto") + p("] = ") + f("carregar") + p("() ") + c(`// ${PROJECTS.length} itens ↓`),
+    k("let") + " " + v("projects") + p(": [") + t("Project") + p("] = ") + f("load") + p("() ") + c(`// ${pr.length} ${u.items} ↓`),
   ]);
-  const cards = PROJECTS.map(
-    (pr) => `
+  const cards = pr.map(
+    (x) => `
     <article class="card">
-      <div class="card-top"><span class="pill">${langIcon(pr.tag)} ${esc(pr.tag)}</span></div>
-      <h3>${esc(pr.name)}</h3>
-      <p>${esc(pr.desc)}</p>
-      <div class="chips">${pr.tech.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+      <div class="card-top"><span class="pill">${langIcon(x.tag)} ${esc(x.tag)}</span></div>
+      <h3>${esc(x.name)}</h3>
+      <p>${esc(x.desc)}</p>
+      <div class="chips">${x.tech.map((y) => `<span>${esc(y)}</span>`).join("")}</div>
     </article>`
   ).join("");
   return head + `<div class="cards">${cards}</div>`;
 }
 
 function renderStack() {
-  const L = [
-    c("// minha caixa de ferramentas 🧰"),
-    k("const") + " " + v("stack") + p(" = <") + t("String") + p(", ") + t("String") + p(">{"),
-  ];
-  EXTENSIONS.forEach((e) => L.push(I(1) + s(`'${e.name}'`) + p(": ") + s(`'${e.desc}'`) + p(",")));
-  L.push(p("};"));
-  L.push("");
-  L.push(t("void") + " " + f("main") + p("() {"));
-  L.push(I(1) + f("print") + p("(") + s("'Sempre aprendendo algo novo ✨'") + p(");"));
-  L.push(p("}"));
-  return code(L);
+  const u = U();
+  const out = [c(u.stackComment), k("const") + " " + v("stack") + p(" = <") + t("String") + p(", ") + t("String") + p(">{")];
+  Object.entries(L().stack).forEach(([name, [, desc]]) => out.push(I(1) + s(`'${name}'`) + p(": ") + s(`'${desc}'`) + p(",")));
+  out.push(p("};"), "", t("void") + " " + f("main") + p("() {"), I(1) + f("print") + p("(") + s(`'${u.stackPrint}'`) + p(");"), p("}"));
+  return code(out);
 }
 
 function renderFormacao() {
-  return code([
-    v("graduacao") + p(":"),
-    I(1) + v("curso") + p(": ") + s("Bacharelado em Ciência da Computação"),
-    I(1) + v("instituicao") + p(": ") + s("Centro Universitário Senac"),
-    I(1) + v("periodo") + p(": ") + n("2018") + p(" – ") + n("2026"),
-    I(1) + v("tcc") + p(": ") + s("Identificação de discurso de ódio em memes com aprendizado multimodal"),
-    I(1) + v("projetos_integradores") + p(":"),
-    I(2) + p("- ") + s("Jogo educacional 2D de geografia brasileira (C + Allegro 5)"),
-    I(2) + p("- ") + s("Jogo de tabuleiro Cartagena com jogador automatizado (C#)"),
-    I(2) + p("- ") + s("Extração e visualização de dados do TMDB (Jupyter + JavaScript)"),
-    I(2) + p("- ") + s("Computação gráfica (C++)"),
-    I(2) + p("- ") + s("Simulação da propagação da COVID-19 (Python + Pygame)"),
-    I(2) + p("- ") + s("Aplicações de inteligência artificial"),
-    "",
-    v("tecnico") + p(":"),
-    I(1) + v("curso") + p(": ") + s("Técnico em Informática"),
-    I(1) + v("instituicao") + p(": ") + s("Centro Universitário Senac"),
-    I(1) + v("periodo") + p(": ") + n("2014") + p(" – ") + n("2016"),
-    "",
-    v("bolsas") + p(":"),
-    I(1) + p("- ") + s("Programa de Bolsas Sociais Senac · Projeto Transformando Vidas"),
-    "",
-    v("idiomas") + p(":"),
-    I(1) + v("portugues") + p(": ") + s("nativo"),
-    I(1) + v("ingles") + p(": ") + s("intermediário"),
-    I(1) + v("espanhol") + p(": ") + s("básico"),
-  ]);
+  const out = [];
+  const val = (x) => (/^\d{4} – \d{4}$/.test(x) ? n(x.slice(0, 4)) + p(" – ") + n(x.slice(-4)) : s(x));
+  L().education.forEach(([section, entries], i) => {
+    if (i) out.push("");
+    out.push(v(section) + p(":"));
+    entries.forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        if (key) out.push(I(1) + v(key) + p(":"));
+        value.forEach((it) => out.push(I(key ? 2 : 1) + p("- ") + s(it)));
+      } else out.push(I(1) + v(key) + p(": ") + val(value));
+    });
+  });
+  return code(out);
 }
 
 function renderContato() {
-  const L = [c("/* bora conversar? clique nos links 💌 */"), ""];
+  const u = U();
+  const out = [c(u.contactComment), ""];
   Object.entries(PROFILE.links).forEach(([name, url]) => {
-    L.push(t(`.${name}`) + p(" {"));
-    L.push(I(1) + v("link") + p(": ") + f("url") + p("(") + ln(url) + p(");"));
-    L.push(p("}"));
-    L.push("");
+    out.push(t(`.${name}`) + p(" {"), I(1) + v("link") + p(": ") + f("url") + p("(") + ln(url) + p(");"), p("}"), "");
   });
-  L.push(t(".disponibilidade") + p(" {"));
-  L.push(I(1) + v("status") + p(": ") + n("aberta-a-conversas") + p(";"));
-  L.push(I(1) + v("local") + p(": ") + s('"São Paulo, Brasil"') + p(";"));
-  L.push(p("}"));
-  return code(L);
+  out.push(t(".status") + p(" {"));
+  out.push(I(1) + v("availability") + p(": ") + n(u.availability) + p(";"));
+  out.push(I(1) + v("location") + p(": ") + s(`"${L().location}"`) + p(";"));
+  out.push(p("}"));
+  return code(out);
 }
 
 function renderReadme() {
-  return code([
-    h("# ana-thayna"),
-    "",
-    "Portfólio inspirado no Visual Studio Code. Cada arquivo é uma seção.",
-    "",
-    h("## Atalhos"),
-    "",
-    p("- ") + k("Ctrl/⌘ + P") + " · abrir arquivo",
-    p("- ") + k("Ctrl/⌘ + Shift + P") + " · paleta de comandos (ex.: trocar tema)",
-    p("- ") + k("Ctrl/⌘ + `") + " · mostrar/ocultar terminal",
-    p("- ") + k("Ctrl/⌘ + Shift + F") + " · pesquisar em todos os arquivos",
-    "",
-    h("## Terminal"),
-    "",
-    "Experimente " + s("`help`") + ", " + s("`whoami`") + ", " + s("`ls`") + ", " + s("`open projetos`") + " e " + s("`sudo hire-ana`") + ".",
-    "",
-    c("<!-- feito com HTML, CSS e JS puros, hospedado no GitHub Pages -->"),
-  ]);
+  return code(
+    L().readme.map((line) =>
+      line.startsWith("#") ? h(line) : line.startsWith("- ") ? p("- ") + esc(line.slice(2)) : esc(line).replace(/`([^`]+)`/g, '<span class="s">`$1`</span>')
+    )
+  );
 }
 
 /* ===== estado das abas ===== */
@@ -249,7 +208,7 @@ let active = "home";
 
 function renderTree() {
   $("#fileTree").innerHTML = FILES.map(
-    (x) => `<li><a href="#${x.id}" data-id="${x.id}" class="${x.id === active ? "on" : ""}">${iconHTML(x)}${esc(x.name)}</a></li>`
+    (x) => `<li><a href="#${slug(x.id)}" data-id="${x.id}" class="${x.id === active ? "on" : ""}">${iconHTML(x)}${esc(fname(x.id))}</a></li>`
   ).join("");
 }
 
@@ -258,8 +217,8 @@ function renderTabs() {
     .map((id) => {
       const x = byId[id];
       return `<div class="tab ${id === active ? "on" : ""}" data-id="${id}">
-        ${iconHTML(x)}<span>${esc(x.name)}</span>
-        <button class="tab-x" data-close="${id}" aria-label="Fechar ${esc(x.name)}">×</button></div>`;
+        ${iconHTML(x)}<span>${esc(fname(id))}</span>
+        <button class="tab-x" data-close="${id}" aria-label="× ${esc(fname(id))}">×</button></div>`;
     })
     .join("");
 }
@@ -271,12 +230,14 @@ function openFile(id, { push = true } = {}) {
   const x = byId[id];
   $("#editor").innerHTML = x.render();
   $("#editor").scrollTop = 0;
-  $("#breadcrumbs").innerHTML = `ana-thayna <span>›</span> ${iconHTML(x)} ${esc(x.name)}`;
+  $("#breadcrumbs").innerHTML = `ana-thayna <span>›</span> ${iconHTML(x)} ${esc(fname(id))}`;
   $("#sbLang").textContent = x.lang;
-  document.title = `${x.name} — ana-thayna`;
+  document.title = `${fname(id)} — ana-thayna`;
   renderTabs();
   renderTree();
-  if (push && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  if (push && location.hash !== "#" + slug(id)) {
+    try { history.replaceState(null, "", "#" + slug(id)); } catch (e) {}
+  }
   if (window.innerWidth < 760) document.body.classList.remove("sidebar-open");
 }
 
@@ -292,8 +253,7 @@ function closeFile(id) {
 function showPanel(name) {
   const btn = $(`.act[data-panel="${name}"]`);
   const mobile = window.innerWidth < 760;
-  const alreadyActive = btn.classList.contains("active");
-  if (alreadyActive) {
+  if (btn.classList.contains("active")) {
     document.body.classList.toggle(mobile ? "sidebar-open" : "sidebar-closed");
     return;
   }
@@ -305,26 +265,47 @@ function showPanel(name) {
 }
 
 function buildExtensions() {
-  $("#extList").innerHTML = EXTENSIONS.map(
-    (e) => `<li><span class="ext-ico" style="color:${e.color}">${e.icon ? `<i class="${e.icon}"></i>` : esc(e.name[0])}</span>
-      <div><b>${esc(e.name)}</b><small>${esc(e.desc)}</small><em>${esc(e.by)}</em></div></li>`
-  ).join("");
+  $("#extList").innerHTML = Object.entries(L().stack).map(([name, [by, desc]]) => {
+    const [icon, color] = STACK_ICONS[name] || [null, "#888"];
+    return `<li><span class="ext-ico" style="color:${color}">${icon ? `<i class="${icon}"></i>` : esc(name[0])}</span>
+      <div><b>${esc(name)}</b><small>${esc(desc)}</small><em>${esc(by)}</em></div></li>`;
+  }).join("");
 }
 
 function buildCommits() {
-  const msgs = [
-    ["feat", "TotalPass: Mobile Developer Pleno", "2025"],
-    ["feat", "enjoei: promoção para iOS Developer Pleno", "2022"],
-    ["feat", "enjoei: iOS Developer Júnior", "2020"],
-    ["feat", "enjoei: primeiro estágio iOS", "2020"],
-    ["chore", "Sesc: estágio em TI", "2020"],
-    ["docs", "Senac: início de Ciência da Computação", "2018"],
-    ["chore", "Ecofuturo/Suzano: aprendiz", "2018"],
-    ["init", "TomTom: primeiro emprego", "2017"],
-  ];
-  $("#commitList").innerHTML = msgs
+  $("#commitList").innerHTML = U().commits
     .map(([type, msg, y]) => `<li><span class="dot"></span><div><b class="ct-${type}">${type}:</b> ${esc(msg)}<small>${y}</small></div></li>`)
     .join("");
+}
+
+/* ===== textos fixos da interface ===== */
+function applyUI() {
+  const u = U();
+  document.documentElement.lang = LANG === "pt" ? "pt-BR" : "en";
+  $(".menu").innerHTML = u.menu.map((m, i) => `<span class="${i >= 4 ? "hide-sm" : ""}">${esc(m)}</span>`).join("");
+  $$("[data-i18n]").forEach((el) => (el.textContent = u[el.dataset.i18n]));
+  $$("[data-i18n-ph]").forEach((el) => (el.placeholder = u[el.dataset.i18nPh]));
+  $$(".term-tabs > span").forEach((el, i) => (el.textContent = u.termTabs[i]));
+  $("#langBtn").textContent = LANG === "pt" ? "🌐 EN" : "🌐 PT";
+  $("#langBtn").title = LANG === "pt" ? "Switch to English" : "Mudar para português";
+}
+
+function setLang(lg) {
+  if (!LANGS.includes(lg)) return;
+  LANG = lg;
+  try { localStorage.setItem("lang", lg); } catch (e) {}
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lg);
+    url.hash = slug(active);
+    history.replaceState(null, "", url);
+  } catch (e) {}
+  applyUI();
+  buildExtensions();
+  buildCommits();
+  indexFiles();
+  openFile(active, { push: false });
+  doSearch($("#searchInput").value);
 }
 
 /* ===== pesquisa ===== */
@@ -339,7 +320,7 @@ function indexFiles() {
 function doSearch(q) {
   const out = $("#searchResults");
   q = q.trim();
-  if (q.length < 2) return (out.innerHTML = `<p class="muted small">Digite pelo menos 2 letras.</p>`);
+  if (q.length < 2) return (out.innerHTML = `<p class="muted small">${esc(U().searchMin)}</p>`);
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
   let html = "", total = 0;
   FILES.forEach((x) => {
@@ -347,14 +328,14 @@ function doSearch(q) {
     const hits = [...txt.matchAll(re)].slice(0, 4);
     if (!hits.length) return;
     total += hits.length;
-    html += `<div class="sr-file">${iconHTML(x)}${esc(x.name)} <span class="badge">${hits.length}</span></div>`;
+    html += `<div class="sr-file">${iconHTML(x)}${esc(fname(x.id))} <span class="badge">${hits.length}</span></div>`;
     hits.forEach((m) => {
       const a = Math.max(0, m.index - 24), b = Math.min(txt.length, m.index + m[0].length + 30);
       const snip = esc(txt.slice(a, m.index)) + `<mark>${esc(m[0])}</mark>` + esc(txt.slice(m.index + m[0].length, b));
-      html += `<a class="sr-hit" href="#${x.id}">…${snip}…</a>`;
+      html += `<a class="sr-hit" href="#${slug(x.id)}">…${snip}…</a>`;
     });
   });
-  out.innerHTML = total ? html : `<p class="muted small">Nenhum resultado.</p>`;
+  out.innerHTML = total ? html : `<p class="muted small">${esc(U().noResults)}</p>`;
 }
 
 /* ===== terminal ===== */
@@ -364,37 +345,46 @@ function print(html) {
   $("#termBody").scrollTop = 1e9;
 }
 const COMMANDS = {
-  help: () =>
-    print(`comandos: <b>whoami</b> · <b>ls</b> · <b>open &lt;arquivo&gt;</b> · <b>contato</b> · <b>stack</b> · <b>tema</b> · <b>date</b> · <b>clear</b>`),
-  ls: () => print(FILES.map((x) => `<a href="#${x.id}" style="color:${x.icon[1]}">${esc(x.name)}</a>`).join("&nbsp;&nbsp;")),
+  help: () => print(U().help),
+  whoami: () => print(`${esc(PROFILE.name)} — ${esc(L().role)} · ${esc(L().location)}`),
+  ls: () => print(FILES.map((x) => `<a href="#${slug(x.id)}" style="color:${x.icon[1]}">${esc(fname(x.id))}</a>`).join("&nbsp;&nbsp;")),
   open: (arg) => {
-    const x = FILES.find((y) => y.id === arg || y.name === arg || y.name.startsWith(arg || "§"));
-    if (!x) return print(`<span class="err">arquivo não encontrado: ${esc(arg || "")}</span>`);
+    arg = (arg || "").toLowerCase();
+    const x = arg && FILES.find((y) => LANGS.some((lg) => CONTENT[lg].files[y.id].toLowerCase().startsWith(arg)) || y.id === arg);
+    if (!x) return print(`<span class="err">${esc(U().fileNotFound)}: ${esc(arg)}</span>`);
     openFile(x.id);
-    print(`abrindo ${esc(x.name)}…`);
+    print(`${esc(U().opening)} ${esc(fname(x.id))}…`);
   },
   cat: (a) => COMMANDS.open(a),
   contato: () =>
-    print(Object.entries(PROFILE.links).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" · ")),
-  stack: () => print(EXTENSIONS.map((e) => e.name).join(" · ")),
+    print(Object.entries(PROFILE.links).map(([nm, u]) => `<a href="${u}" target="_blank" rel="noopener">${nm}</a>`).join(" · ")),
+  stack: () => print(Object.keys(L().stack).join(" · ")),
   tema: () => toggleTheme(),
-  date: () => print(new Date().toLocaleString("pt-BR")),
+  date: () => print(new Date().toLocaleString(LANG === "pt" ? "pt-BR" : "en-US")),
   clear: () => (termOut().innerHTML = ""),
+  lang: (a) => {
+    const lg = LANGS.includes(a) ? a : LANG === "pt" ? "en" : "pt";
+    setLang(lg);
+    print(lg === "pt" ? "idioma: português 🇧🇷" : "language: English 🇺🇸");
+  },
   sudo: (a) =>
-    print(a && a.includes("hire") ? `✨ permissão concedida! me chama no <a href="${PROFILE.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a> 💜` : "ana não está no arquivo sudoers. este incidente será reportado 🙃"),
+    print(a && a.includes("hire") ? `${esc(U().sudoOk)} <a href="${PROFILE.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a> 💜` : esc(U().sudoNo)),
 };
+COMMANDS.contact = COMMANDS.contato;
+COMMANDS.theme = COMMANDS.tema;
+COMMANDS.idioma = COMMANDS.lang;
+
 function runCommand(raw) {
   const line = raw.trim();
   print(`<span class="prompt">ana@thayna</span> <span class="path">~/portfolio</span> $ ${esc(line)}`);
   if (!line) return;
   const [cmd, ...rest] = line.split(/\s+/);
   const fn = COMMANDS[cmd.toLowerCase()];
-  fn ? fn(rest.join(" ")) : print(`<span class="err">comando não encontrado: ${esc(cmd)}</span> — digite <b>help</b>`);
+  fn ? fn(rest.join(" ")) : print(`<span class="err">${esc(U().notFound)}: ${esc(cmd)}</span> — help`);
 }
 
 /* ===== tema ===== */
 const THEMES = ["dark", "stars", "light"];
-const THEME_NAMES = { dark: "Dark+", stars: "Estrelinhas ✨", light: "Light+" };
 function setTheme(th) {
   document.body.dataset.theme = th;
   try { localStorage.setItem("theme", th); } catch (e) {}
@@ -402,24 +392,26 @@ function setTheme(th) {
 function toggleTheme() {
   const next = THEMES[(THEMES.indexOf(document.body.dataset.theme) + 1) % THEMES.length];
   setTheme(next);
-  print(`tema: ${THEME_NAMES[next]}`);
+  print(`${esc(U().theme)}: ${esc(U().themeNames[next])}`);
 }
 
 /* ===== paleta de comandos ===== */
 let palItems = [], palSel = 0;
 function paletteItems(q) {
+  const u = U();
   if (q.startsWith(">")) {
     const qq = q.slice(1).trim().toLowerCase();
     const cmds = [
-      ...THEMES.map((th) => ({ label: `Tema: ${THEME_NAMES[th]}`, run: () => setTheme(th) })),
-      { label: "Terminal: mostrar/ocultar", run: () => document.body.classList.toggle("term-hidden") },
-      { label: "Abrir GitHub", run: () => window.open(PROFILE.links.github, "_blank") },
-      { label: "Abrir LinkedIn", run: () => window.open(PROFILE.links.linkedin, "_blank") },
+      { label: u.cmdLang, run: () => setLang(LANG === "pt" ? "en" : "pt") },
+      ...THEMES.map((th) => ({ label: `${u.cmdTheme}: ${u.themeNames[th]}`, run: () => setTheme(th) })),
+      { label: u.cmdTerminal, run: () => document.body.classList.toggle("term-hidden") },
+      { label: u.cmdGithub, run: () => window.open(PROFILE.links.github, "_blank") },
+      { label: u.cmdLinkedin, run: () => window.open(PROFILE.links.linkedin, "_blank") },
     ];
     return cmds.filter((x) => x.label.toLowerCase().includes(qq));
   }
-  return FILES.filter((x) => x.name.toLowerCase().includes(q.toLowerCase())).map((x) => ({
-    label: `${iconHTML(x)}${esc(x.name)}`, html: true, run: () => openFile(x.id),
+  return FILES.filter((x) => fname(x.id).toLowerCase().includes(q.toLowerCase())).map((x) => ({
+    label: `${iconHTML(x)}${esc(fname(x.id))}`, html: true, run: () => openFile(x.id),
   }));
 }
 function renderPalette() {
@@ -427,7 +419,7 @@ function renderPalette() {
   palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
   $("#paletteList").innerHTML =
     palItems.map((x, i) => `<li class="${i === palSel ? "on" : ""}" data-i="${i}">${x.html ? x.label : esc(x.label)}</li>`).join("") ||
-    `<li class="muted">Nenhum resultado</li>`;
+    `<li class="muted">${esc(U().noResults)}</li>`;
 }
 function openPalette(prefix = "") {
   $("#palette").hidden = false;
@@ -450,7 +442,7 @@ document.addEventListener("click", (e) => {
   const tab = e.target.closest(".tab");
   if (tab) return openFile(tab.dataset.id);
   const link = e.target.closest('a[href^="#"]');
-  if (link) { e.preventDefault(); return openFile(link.getAttribute("href").slice(1)); }
+  if (link) { e.preventDefault(); return openFile(idFromSlug(link.getAttribute("href").slice(1))); }
   const act = e.target.closest(".act[data-panel]");
   if (act) return showPanel(act.dataset.panel);
   const li = e.target.closest("#paletteList li[data-i]");
@@ -459,6 +451,7 @@ document.addEventListener("click", (e) => {
 });
 
 $("#themeBtn").addEventListener("click", toggleTheme);
+$("#langBtn").addEventListener("click", () => setLang(LANG === "pt" ? "en" : "pt"));
 $("#openPalette").addEventListener("click", () => openPalette());
 $("#termToggle").addEventListener("click", () => document.body.classList.toggle("term-hidden"));
 $("#searchInput").addEventListener("input", (e) => doSearch(e.target.value));
@@ -480,14 +473,15 @@ document.addEventListener("keydown", (e) => {
   else if (mod && e.key === "`") { e.preventDefault(); document.body.classList.toggle("term-hidden"); }
   else if (e.key === "Escape") closePalette();
 });
-window.addEventListener("hashchange", () => openFile(location.hash.slice(1) || "home", { push: false }));
+window.addEventListener("hashchange", () => openFile(idFromSlug(location.hash.slice(1)), { push: false }));
 
 /* ===== início ===== */
 if ($("#age")) $("#age").textContent = age;
 try { const th = localStorage.getItem("theme"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
 if (window.innerWidth < 760) document.body.classList.add("term-hidden");
+applyUI();
 buildExtensions();
 buildCommits();
 indexFiles();
-openFile(location.hash.slice(1) || "home", { push: false });
-print(`Bem-vinda(o) ao portfólio da Ana 💜 digite <b>help</b> para ver os comandos.`);
+openFile(idFromSlug(location.hash.slice(1)), { push: false });
+print(U().welcome);

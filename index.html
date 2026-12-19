@@ -6,6 +6,8 @@
   <title>ana-thayna — Visual Studio Code</title>
 
   <link rel="canonical" href="https://anathayna.github.io" />
+  <link rel="alternate" hreflang="pt-BR" href="https://anathayna.github.io/?lang=pt" />
+  <link rel="alternate" hreflang="en" href="https://anathayna.github.io/?lang=en" />
   <link rel="icon" type="image/ico" href="favicon.ico" />
 
   <meta name="theme-color" content="#1e1e1e" />
@@ -69,28 +71,28 @@
       <!-- sidebar -->
       <aside class="sidebar" id="sidebar">
         <section class="panel active" id="panel-explorer">
-          <h2 class="panel-title">Explorador</h2>
+          <h2 class="panel-title" data-i18n="explorer">Explorador</h2>
           <div class="tree-head">▾ ANA-THAYNA</div>
           <ul class="tree" id="fileTree"></ul>
-          <div class="tree-head muted">▸ LINHA DO TEMPO</div>
+          <div class="tree-head muted">▸ <span data-i18n="timeline">LINHA DO TEMPO</span></div>
         </section>
 
         <section class="panel" id="panel-search">
-          <h2 class="panel-title">Pesquisar</h2>
-          <input class="search-input" id="searchInput" placeholder="Pesquisar (ex.: Swift, Rive, OAuth)" />
+          <h2 class="panel-title" data-i18n="search">Pesquisar</h2>
+          <input class="search-input" id="searchInput" data-i18n-ph="searchPh" placeholder="Pesquisar (ex.: Swift, Rive, OAuth)" />
           <div id="searchResults" class="search-results"></div>
         </section>
 
         <section class="panel" id="panel-git">
-          <h2 class="panel-title">Controle do código-fonte</h2>
+          <h2 class="panel-title" data-i18n="git">Controle do código-fonte</h2>
           <div class="git-box">
-            <p class="muted small">main · histórico de carreira</p>
+            <p class="muted small" data-i18n="gitSub">main · histórico de carreira</p>
             <ul class="commits" id="commitList"></ul>
           </div>
         </section>
 
         <section class="panel" id="panel-extensions">
-          <h2 class="panel-title">Extensões instaladas</h2>
+          <h2 class="panel-title" data-i18n="extensions">Extensões instaladas</h2>
           <ul class="exts" id="extList"></ul>
         </section>
       </aside>
@@ -128,6 +130,7 @@
         <a class="sb-item" href="https://www.linkedin.com/in/anathaynafranca" target="_blank" rel="noopener"><i class="devicon-linkedin-plain"></i> LinkedIn</a>
         <span class="sb-item hide-sm">São Paulo, BR</span>
         <span class="sb-item" id="sbLang">Markdown</span>
+        <button class="sb-item" id="langBtn" title="Switch to English">🌐 EN</button>
         <span class="sb-item hide-sm">UTF-8</span>
         <span class="sb-item hide-sm">♎</span>
         <span class="sb-item">🔔</span>
@@ -138,7 +141,7 @@
   <!-- paleta de comandos -->
   <div class="palette-backdrop" id="palette" hidden>
     <div class="palette">
-      <input id="paletteInput" placeholder="Digite o nome de um arquivo ou &gt; para comandos" />
+      <input id="paletteInput" data-i18n-ph="palettePh" placeholder="Digite o nome de um arquivo ou &gt; para comandos" />
       <ul id="paletteList"></ul>
     </div>
   </div>

@@ -222,3 +222,7 @@ body.term-hidden .terminal { display: none; }
 .hero-langs i:hover { transform: translateY(-3px); }
 .pill i { font-size: 12px; vertical-align: -1px; }
 .ext-ico { background: var(--sel) !important; font-size: 20px; }
+
+/* ===== botão de idioma ===== */
+button.sb-item { height: 22px; }
+button.sb-item:hover, a.sb-item:hover { background: rgba(255, 255, 255, .15); }

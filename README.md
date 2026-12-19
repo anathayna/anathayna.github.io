@@ -1,9 +1,10 @@
 # anathayna.github.io
 
-Portfólio inspirado no Visual Studio Code — cada seção é um "arquivo" (home.tsx, sobre.md, experiencia.json, projetos.swift, stack.dart, formacao.yml, contato.css).
+Portfólio inspirado no Visual Studio Code, em português e inglês. Cada seção é um "arquivo" (home.tsx, sobre.md / about.md, experiencia.json / experience.json, projetos.swift / projects.swift, stack.dart, formacao.yml / education.yml, contato.css / contact.css).
 
-- **Conteúdo:** edite `data.js` (experiências, projetos, stack e links). Os textos de `sobre.md` e `formacao.yml` ficam em `script.js`.
-- **Visual/temas:** `style.css` (temas Dark+, Estrelinhas ✨ e Light+).
+- **Conteúdo:** tudo fica em `data.js`, dentro de `CONTENT.pt` e `CONTENT.en`. Ao mudar um texto, mude nos dois idiomas.
+- **Idioma:** botão 🌐 na barra de status, comando `lang` no terminal ou link direto: `?lang=en` / `?lang=pt` (ex.: https://anathayna.github.io/?lang=en#projects). Sem parâmetro, usa o idioma do navegador.
+- **Visual/temas:** `style.css` (Dark+, Estrelinhas ✨ e Light+).
 - **Atalhos:** `Ctrl/⌘+P` abre arquivos · `Ctrl/⌘+Shift+P` paleta de comandos · `` Ctrl/⌘+` `` terminal.
 
 HTML, CSS e JS puros, sem build — publicado direto pelo GitHub Pages.
