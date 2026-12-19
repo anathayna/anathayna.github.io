@@ -37,7 +37,17 @@
         <svg viewBox="0 0 16 16"><path d="M10.7 9.6a5 5 0 1 0-1.1 1.1l3.6 3.6 1.1-1.1-3.6-3.6ZM6.6 10a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
         ana-thayna
       </button>
-      <div class="title-right"></div>
+      <div class="title-right">
+        <button class="lay" id="layLeft" title="Mostrar/ocultar barra lateral (Ctrl+B)" aria-label="Barra lateral" aria-pressed="true">
+          <svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path class="fill" d="M3.5 2.5h3v11h-3a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/></svg>
+        </button>
+        <button class="lay" id="layBottom" title="Mostrar/ocultar terminal (Ctrl+J)" aria-label="Terminal" aria-pressed="true">
+          <svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path class="fill" d="M1.5 9.5h13v2a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-2Z"/></svg>
+        </button>
+        <button class="lay" id="layRight" title="Mostrar/ocultar mini game" aria-label="Mini game" aria-pressed="true">
+          <svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path class="fill" d="M9.5 2.5h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3v-11Z"/></svg>
+        </button>
+      </div>
     </header>
 
     <div class="body">
@@ -117,6 +127,31 @@
           </div>
         </section>
       </main>
+
+      <!-- painel direito: mini game -->
+      <aside class="gamebar" id="gamebar">
+        <h2 class="panel-title"><span data-i18n="gameTitle">Mini game</span></h2>
+        <div class="game">
+          <p class="c game-file">// snake.js · <span id="gameLevel"></span></p>
+          <div class="game-board">
+            <canvas id="snake" width="240" height="336" aria-label="Snake"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <p id="gameMsg"></p>
+              <button class="game-start" id="gameStart">start-game</button>
+            </div>
+          </div>
+          <p class="c game-label" data-i18n="gameFood">// comida restante</p>
+          <div class="food-left" id="foodLeft"></div>
+          <p class="c game-label" data-i18n="gameControls">// use as setas do teclado</p>
+          <div class="pad">
+            <button data-dir="up" aria-label="Cima">▲</button>
+            <button data-dir="left" aria-label="Esquerda">◀</button>
+            <button data-dir="down" aria-label="Baixo">▼</button>
+            <button data-dir="right" aria-label="Direita">▶</button>
+          </div>
+          <p class="muted small game-score"><span data-i18n="gameBest">recorde</span>: <b id="gameBest">0</b></p>
+        </div>
+      </aside>
     </div>
 
     <!-- status bar -->
@@ -148,5 +183,6 @@
 
   <script src="data.js"></script>
   <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>

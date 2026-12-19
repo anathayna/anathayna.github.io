@@ -342,6 +342,7 @@ function setLang(lg) {
   indexFiles();
   openFile(active, { push: false });
   doSearch($("#searchInput").value);
+  document.dispatchEvent(new Event("langchange"));
 }
 
 /* ===== pesquisa ===== */
@@ -507,14 +508,47 @@ document.addEventListener("keydown", (e) => {
   else if (mod && e.key.toLowerCase() === "p") { e.preventDefault(); openPalette(); }
   else if (mod && e.shiftKey && e.key.toLowerCase() === "f") { e.preventDefault(); showPanel("search"); }
   else if (mod && e.key === "`") { e.preventDefault(); document.body.classList.toggle("term-hidden"); }
+  else if (mod && !e.shiftKey && e.key.toLowerCase() === "b") { e.preventDefault(); toggleLeft(); }
+  else if (mod && !e.shiftKey && e.key.toLowerCase() === "j") { e.preventDefault(); document.body.classList.toggle("term-hidden"); }
   else if (e.key === "Escape") closePalette();
 });
+
+/* ===== botões de layout (barra lateral · terminal · mini game) ===== */
+const isMobile = () => window.innerWidth < 760;
+function toggleLeft() {
+  document.body.classList.toggle(isMobile() ? "sidebar-open" : "sidebar-closed");
+  if (isMobile() && document.body.classList.contains("sidebar-open")) document.body.classList.add("game-hidden");
+}
+function toggleRight() {
+  document.body.classList.toggle("game-hidden");
+  if (isMobile() && !document.body.classList.contains("game-hidden")) document.body.classList.remove("sidebar-open");
+}
+function syncLayout() {
+  const b = document.body.classList;
+  const state = {
+    layLeft: isMobile() ? b.contains("sidebar-open") : !b.contains("sidebar-closed"),
+    layBottom: !b.contains("term-hidden"),
+    layRight: !b.contains("game-hidden"),
+  };
+  Object.entries(state).forEach(([id, on]) => {
+    $("#" + id).classList.toggle("on", on);
+    $("#" + id).setAttribute("aria-pressed", on);
+  });
+  document.dispatchEvent(new CustomEvent("layoutchange", { detail: state }));
+}
+$("#layLeft").addEventListener("click", toggleLeft);
+$("#layBottom").addEventListener("click", () => document.body.classList.toggle("term-hidden"));
+$("#layRight").addEventListener("click", toggleRight);
+new MutationObserver(syncLayout).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+window.addEventListener("resize", syncLayout);
 window.addEventListener("hashchange", () => openFile(idFromSlug(location.hash.slice(1)), { push: false }));
 
 /* ===== início ===== */
 if ($("#age")) $("#age").textContent = age;
 try { const th = localStorage.getItem("theme-v2"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
 if (window.innerWidth < 760) document.body.classList.add("term-hidden");
+if (window.innerWidth < 1200) document.body.classList.add("game-hidden");
+syncLayout();
 applyUI();
 buildExtensions();
 buildCommits();
