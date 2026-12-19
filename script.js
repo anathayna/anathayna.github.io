@@ -9,23 +9,33 @@ const I = (lvl) => "  ".repeat(lvl);
 const code = (lines) =>
   `<div class="code">${lines.map((l) => `<div class="ln">${l === "" ? " " : l}</div>`).join("")}</div>`;
 
-const age = Math.floor((Date.now() - new Date(PROFILE.birthday)) / (365.25 * 24 * 3600 * 1000));
-
 /* ===== arquivos ===== */
 const FILES = [
-  { id: "home", name: "home.tsx", lang: "TypeScript JSX", icon: ["⚛", "#4fc1ff"], render: renderHome },
-  { id: "sobre", name: "sobre.md", lang: "Markdown", icon: ["M↓", "#519aba"], render: renderSobre },
-  { id: "experiencia", name: "experiencia.json", lang: "JSON", icon: ["{}", "#cbcb41"], render: renderExperiencia },
-  { id: "projetos", name: "projetos.swift", lang: "Swift", icon: ["◆", "#f05138"], render: renderProjetos },
-  { id: "stack", name: "stack.dart", lang: "Dart", icon: ["◢", "#00b4ab"], render: renderStack },
-  { id: "formacao", name: "formacao.yml", lang: "YAML", icon: ["!", "#a074c4"], render: renderFormacao },
-  { id: "contato", name: "contato.css", lang: "CSS", icon: ["#", "#42a5f5"], render: renderContato },
-  { id: "readme", name: "README.md", lang: "Markdown", icon: ["ⓘ", "#75beff"], render: renderReadme },
+  { id: "home", name: "home.tsx", lang: "TypeScript JSX", icon: ["devicon-react-original", "#61dafb"], render: renderHome },
+  { id: "sobre", name: "sobre.md", lang: "Markdown", icon: ["devicon-markdown-original", "#519aba"], render: renderSobre },
+  { id: "experiencia", name: "experiencia.json", lang: "JSON", icon: ["devicon-json-plain", "#cbcb41"], render: renderExperiencia },
+  { id: "projetos", name: "projetos.swift", lang: "Swift", icon: ["devicon-swift-plain", "#f05138"], render: renderProjetos },
+  { id: "stack", name: "stack.dart", lang: "Dart", icon: ["devicon-dart-plain", "#00b4ab"], render: renderStack },
+  { id: "formacao", name: "formacao.yml", lang: "YAML", icon: ["devicon-yaml-plain", "#cb6fd6"], render: renderFormacao },
+  { id: "contato", name: "contato.css", lang: "CSS", icon: ["devicon-css3-plain", "#42a5f5"], render: renderContato },
+  { id: "readme", name: "README.md", lang: "Markdown", icon: ["devicon-markdown-original", "#75beff"], render: renderReadme },
 ];
 const byId = Object.fromEntries(FILES.map((x) => [x.id, x]));
-const iconHTML = (file) => `<span class="ficon" style="color:${file.icon[1]}">${file.icon[0]}</span>`;
+const iconHTML = (file) => `<i class="ficon ${file.icon[0]}" style="color:${file.icon[1]}"></i>`;
+const LANG_ICONS = {
+  Flutter: ["devicon-flutter-plain", "#42a5f5"], Swift: ["devicon-swift-plain", "#f05138"],
+  Python: ["devicon-python-plain", "#ffd43b"], C: ["devicon-c-plain", "#659ad2"],
+  "C#": ["devicon-csharp-plain", "#a179dc"], IA: ["devicon-jupyter-plain", "#f37626"],
+};
+const langIcon = (tag) => (LANG_ICONS[tag] ? `<i class="${LANG_ICONS[tag][0]}" style="color:${LANG_ICONS[tag][1]}"></i>` : "");
 
 /* ===== renderizadores ===== */
+const HERO_LANGS = [
+  ["devicon-flutter-plain", "#42a5f5", "Flutter"], ["devicon-dart-plain", "#00b4ab", "Dart"],
+  ["devicon-swift-plain", "#f05138", "Swift"], ["devicon-kotlin-plain", "#a97bff", "Kotlin"],
+  ["devicon-firebase-plain", "#ffca28", "Firebase"], ["devicon-datadog-plain", "#9e6bdc", "Datadog"],
+  ["devicon-githubactions-plain", "#4fc1ff", "CI/CD"], ["devicon-claude-plain", "#d97757", "Claude Code"],
+];
 function renderHome() {
   return `
   <div class="welcome">
@@ -36,6 +46,13 @@ function renderHome() {
         <h1>${esc(PROFILE.name)}</h1>
         <p class="role"><span class="k">const</span> <span class="v">role</span> <span class="p">=</span> <span class="s">"Mobile Developer · Flutter &amp; iOS"</span><span class="p">;</span></p>
         <p class="muted">7 anos criando apps nativos e multiplataforma usados por milhões de pessoas.</p>
+        <div class="hero-links">
+          <a class="btn primary" href="${PROFILE.links.linkedin}" target="_blank" rel="noopener"><i class="devicon-linkedin-plain"></i> LinkedIn</a>
+          <a class="btn" href="${PROFILE.links.github}" target="_blank" rel="noopener"><i class="devicon-github-original"></i> GitHub</a>
+        </div>
+        <div class="hero-langs" aria-label="Linguagens">
+          ${HERO_LANGS.map(([cls, col, name]) => `<i class="${cls}" style="color:${col}" title="${name}"></i>`).join("")}
+        </div>
       </div>
     </div>
     <div class="welcome-grid">
@@ -60,7 +77,6 @@ function renderHome() {
           <div><b>2M+</b><span>usuários ativos no app que desenvolvo</span></div>
           <div><b>80+</b><span>entregas em produção na TotalPass</span></div>
           <div><b>7</b><span>anos de mobile</span></div>
-          <div><b>${age}</b><span>level 🌻</span></div>
         </div>
         <h3>Dica</h3>
         <p class="muted small">Use <kbd>Ctrl</kbd>+<kbd>P</kbd> para abrir arquivos e digite <code>help</code> no terminal.</p>
@@ -136,7 +152,7 @@ function renderProjetos() {
   const cards = PROJECTS.map(
     (pr) => `
     <article class="card">
-      <div class="card-top"><span class="pill">${esc(pr.tag)}</span></div>
+      <div class="card-top"><span class="pill">${langIcon(pr.tag)} ${esc(pr.tag)}</span></div>
       <h3>${esc(pr.name)}</h3>
       <p>${esc(pr.desc)}</p>
       <div class="chips">${pr.tech.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
@@ -288,7 +304,7 @@ function showPanel(name) {
 
 function buildExtensions() {
   $("#extList").innerHTML = EXTENSIONS.map(
-    (e) => `<li><span class="ext-ico" style="background:${e.color}">${esc(e.name[0])}</span>
+    (e) => `<li><span class="ext-ico" style="color:${e.color}">${e.icon ? `<i class="${e.icon}"></i>` : esc(e.name[0])}</span>
       <div><b>${esc(e.name)}</b><small>${esc(e.desc)}</small><em>${esc(e.by)}</em></div></li>`
   ).join("");
 }
@@ -348,7 +364,7 @@ function print(html) {
 const COMMANDS = {
   help: () =>
     print(`comandos: <b>whoami</b> · <b>ls</b> · <b>open &lt;arquivo&gt;</b> · <b>contato</b> · <b>stack</b> · <b>tema</b> · <b>date</b> · <b>clear</b>`),
-  whoami: () => print(`${esc(PROFILE.name)} — ${esc(PROFILE.role)} · ${esc(PROFILE.location)} · level ${age} 🌻`),
+  whoami: () => print(`${esc(PROFILE.name)} — ${esc(PROFILE.role)} · ${esc(PROFILE.location)}`),
   ls: () => print(FILES.map((x) => `<a href="#${x.id}" style="color:${x.icon[1]}">${esc(x.name)}</a>`).join("&nbsp;&nbsp;")),
   open: (arg) => {
     const x = FILES.find((y) => y.id === arg || y.name === arg || y.name.startsWith(arg || "§"));
@@ -466,7 +482,6 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("hashchange", () => openFile(location.hash.slice(1) || "home", { push: false }));
 
 /* ===== início ===== */
-$("#age").textContent = age;
 try { const th = localStorage.getItem("theme"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
 if (window.innerWidth < 760) document.body.classList.add("term-hidden");
 buildExtensions();

@@ -206,3 +206,19 @@ body.term-hidden .terminal { display: none; }
   .cards { padding: 12px 14px 24px; }
 }
 @media (max-width: 760px) { .avatar { width: 96px; height: 96px; } }
+
+/* ===== ícones das linguagens ===== */
+.ficon { font-size: 15px; font-weight: 400; }
+.act i { font-size: 22px; color: #fff; }
+.sb-item i { font-size: 12px; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 14px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 4px; font-size: 13px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+.btn i { font-size: 16px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: #0a66c2; border-color: #0a66c2; color: #fff; }
+.btn.primary:hover { background: #004182; }
+.hero-langs { display: flex; flex-wrap: wrap; gap: 14px; font-size: 26px; }
+.hero-langs i { transition: transform .15s; }
+.hero-langs i:hover { transform: translateY(-3px); }
+.pill i { font-size: 12px; vertical-align: -1px; }
+.ext-ico { background: var(--sel) !important; font-size: 20px; }

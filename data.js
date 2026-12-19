@@ -9,8 +9,8 @@ const PROFILE = {
   avatar: "https://avatars.githubusercontent.com/u/35973778",
   birthday: "1995/10/11",
   links: {
-    github: "https://github.com/anathayna",
     linkedin: "https://www.linkedin.com/in/anathaynafranca",
+    github: "https://github.com/anathayna",
     twitter: "https://twitter.com/anadehavaiana",
     instagram: "https://instagram.com/anadehavaiana/",
     spotify: "https://open.spotify.com/user/22prktxbbzv476kqemxclmwri",
@@ -94,14 +94,14 @@ const PROJECTS = [
 ];
 
 const EXTENSIONS = [
-  { name: "Flutter", by: "dart-lang", desc: "Apps multiplataforma usados por milhões", color: "#42a5f5" },
-  { name: "Dart", by: "dart-lang", desc: "Linguagem principal no dia a dia", color: "#00b4ab" },
-  { name: "Swift", by: "apple", desc: "iOS nativo · UIKit · MVVM · Clean Arch", color: "#f05138" },
-  { name: "Kotlin", by: "jetbrains", desc: "Android nativo (Live Updates)", color: "#a97bff" },
+  { name: "Flutter", icon: "devicon-flutter-plain", by: "dart-lang", desc: "Apps multiplataforma usados por milhões", color: "#42a5f5" },
+  { name: "Dart", icon: "devicon-dart-plain", by: "dart-lang", desc: "Linguagem principal no dia a dia", color: "#00b4ab" },
+  { name: "Swift", icon: "devicon-swift-plain", by: "apple", desc: "iOS nativo · UIKit · MVVM · Clean Arch", color: "#f05138" },
+  { name: "Kotlin", icon: "devicon-kotlin-plain", by: "jetbrains", desc: "Android nativo (Live Updates)", color: "#a97bff" },
   { name: "REST & BFF", by: "back-end", desc: "Contratos de API e BFF", color: "#e8c07d" },
-  { name: "Firebase", by: "google", desc: "Analytics, métricas e Crashlytics", color: "#ffca28" },
-  { name: "Datadog", by: "datadog", desc: "Monitoramento em produção", color: "#9e6bdc" },
-  { name: "CI/CD", by: "devops", desc: "Pipelines e releases nas lojas", color: "#4fc1ff" },
+  { name: "Firebase", icon: "devicon-firebase-plain", by: "google", desc: "Analytics, métricas e Crashlytics", color: "#ffca28" },
+  { name: "Datadog", icon: "devicon-datadog-plain", by: "datadog", desc: "Monitoramento em produção", color: "#9e6bdc" },
+  { name: "CI/CD", icon: "devicon-githubactions-plain", by: "devops", desc: "Pipelines e releases nas lojas", color: "#4fc1ff" },
   { name: "Rive & Lottie", by: "motion", desc: "Animações que engajam", color: "#ff5a87" },
-  { name: "Claude Code & MCPs", by: "ia", desc: "IA no fluxo de dev, com olhar crítico", color: "#d97757" },
+  { name: "Claude Code & MCPs", icon: "devicon-claude-plain", by: "ia", desc: "IA no fluxo de dev, com olhar crítico", color: "#d97757" },
 ];
