@@ -483,7 +483,7 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("hashchange", () => openFile(location.hash.slice(1) || "home", { push: false }));
 
 /* ===== início ===== */
-$("#age").textContent = age;
+if ($("#age")) $("#age").textContent = age;
 try { const th = localStorage.getItem("theme"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
 if (window.innerWidth < 760) document.body.classList.add("term-hidden");
 buildExtensions();
