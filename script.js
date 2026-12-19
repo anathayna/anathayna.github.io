@@ -423,7 +423,7 @@ function runCommand(raw) {
 const THEMES = ["stars", "dark", "light"]; /* o primeiro é o padrão */
 function setTheme(th) {
   document.body.dataset.theme = th;
-  try { localStorage.setItem("theme", th); } catch (e) {}
+  try { localStorage.setItem("theme-v2", th); } catch (e) {}
 }
 function toggleTheme() {
   const next = THEMES[(THEMES.indexOf(document.body.dataset.theme) + 1) % THEMES.length];
@@ -513,7 +513,7 @@ window.addEventListener("hashchange", () => openFile(idFromSlug(location.hash.sl
 
 /* ===== início ===== */
 if ($("#age")) $("#age").textContent = age;
-try { const th = localStorage.getItem("theme"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
+try { const th = localStorage.getItem("theme-v2"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
 if (window.innerWidth < 760) document.body.classList.add("term-hidden");
 applyUI();
 buildExtensions();
