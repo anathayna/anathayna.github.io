@@ -31,6 +31,37 @@ const STACK_ICONS = {
   "Claude Code & MCPs": ["devicon-claude-plain", "#d97757"],
 };
 
+/* ===== linguagens e softwares (aparecem ao lado de sobre.md) =====
+   [nome, ícone, cor, marcado]
+   linguagens: marcado = uso/usei em produção · desmarcado = estudos e faculdade */
+const SKILLS = {
+  languages: [
+    ["Dart", "devicon-dart-plain", "#00b4ab", true],
+    ["Flutter", "devicon-flutter-plain", "#42a5f5", true],
+    ["Swift", "devicon-swift-plain", "#f05138", true],
+    ["Kotlin", "devicon-kotlin-plain", "#a97bff", true],
+    ["GraphQL", "devicon-graphql-plain", "#e535ab", true],
+    ["JavaScript", "devicon-javascript-plain", "#f7df1e", false],
+    ["Python", "devicon-python-plain", "#ffd43b", false],
+    ["C", "devicon-c-plain", "#659ad2", false],
+    ["C++", "devicon-cplusplus-plain", "#659ad2", false],
+    ["C#", "devicon-csharp-plain", "#a179dc", false],
+  ],
+  tools: [
+    ["macOS", "devicon-apple-original", "#e8e8e8", true],
+    ["Windows", "devicon-windows11-original", "#00a4ef", true],
+    ["Linux", "devicon-linux-plain", "#f5c400", true],
+    ["Git", "devicon-git-plain", "#f05032", true],
+    ["GitHub", "devicon-github-original", "#e8e8e8", true],
+    ["Figma", "devicon-figma-plain", "#f24e1e", true],
+    ["Miro", "svg:miro", "#ffd02f", true],
+    ["Datadog", "devicon-datadog-plain", "#9e6bdc", true],
+    ["Firebase", "devicon-firebase-plain", "#ffca28", true],
+    ["Claude Code", "devicon-claude-plain", "#d97757", true],
+    ["Codex", "svg:codex", "#e8e8e8", true],
+  ],
+};
+
 const CONTENT = {
   /* ===================== PORTUGUÊS ===================== */
   pt: {
@@ -47,6 +78,10 @@ const CONTENT = {
       git: "Controle do código-fonte", gitSub: "main · histórico de carreira", extensions: "Extensões instaladas",
       termTabs: ["PROBLEMAS", "SAÍDA", "TERMINAL"], palettePh: "Digite o nome de um arquivo ou > para comandos",
       location: "São Paulo, BR",
+      skillsLangTitle: "// Linguagens de programação que uso ou já usei",
+      skillsToolsTitle: "// Sistemas operacionais e outros programas",
+      skillsLangSub: "linguagens", skillsToolsSub: "ferramentas", skillsItems: "itens",
+      skillsLegend: "☑ em produção · ☐ estudos e faculdade", skillsInUse: "no dia a dia", skillsInProd: "em produção", details: "detalhes",
       hello: "// olá, mundo! 🌻", roleLine: "Mobile Developer · Flutter & iOS",
       intro: "7 anos criando apps nativos e multiplataforma usados por milhões de pessoas.",
       start: "Começar", recent: "Recentes", numbers: "Em números", tip: "Dica",
@@ -219,6 +254,10 @@ const CONTENT = {
       git: "Source Control", gitSub: "main · career history", extensions: "Installed extensions",
       termTabs: ["PROBLEMS", "OUTPUT", "TERMINAL"], palettePh: "Type a file name or > for commands",
       location: "São Paulo, BR",
+      skillsLangTitle: "// Programming languages I use or have used",
+      skillsToolsTitle: "// Operating systems and other software",
+      skillsLangSub: "languages", skillsToolsSub: "tools", skillsItems: "items",
+      skillsLegend: "☑ in production · ☐ studies and college", skillsInUse: "daily", skillsInProd: "in production", details: "details",
       hello: "// hello, world! 🌻", roleLine: "Mobile Developer · Flutter & iOS",
       intro: "7 years building native and cross-platform apps used by millions of people.",
       start: "Start", recent: "Recent", numbers: "By the numbers", tip: "Tip",

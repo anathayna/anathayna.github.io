@@ -108,7 +108,43 @@ function renderSobre() {
   });
   out.push(h(a.volunteerTitle), "");
   a.volunteer.forEach(([name, rest]) => out.push(p("- ") + k(`**${name}**`) + " " + esc(rest)));
-  return code(out);
+  return `<div class="split"><div class="split-code">${code(out)}</div><aside class="split-side">${renderSkills()}</aside></div>`;
+}
+
+/* ===== linguagens e softwares (estilo gist) ===== */
+const SVG_ICONS = {
+  miro: '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 6h2.6l1.8 4L9.3 6h2.6l1.9 4.3L11.7 6h2.6l3 12h-2.6L11.7 18 9 18 6.4 18Z" fill="#050038"/></svg>',
+  codex: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m7 9 3 3-3 3M12 15.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const skillIcon = (icon, color) =>
+  icon.startsWith("svg:")
+    ? `<span class="sk-ico" style="color:${color}">${SVG_ICONS[icon.slice(4)]}</span>`
+    : `<span class="sk-ico"><i class="${icon}" style="color:${color}"></i></span>`;
+
+function gist(title, sub, items, countLabel) {
+  const u = U();
+  const used = items.filter((x) => x[3]).length;
+  return `
+  <p class="c gist-title">${esc(title)}</p>
+  <section class="gist">
+    <header class="gist-head">
+      <img src="${PROFILE.avatar}" alt="" width="40" height="40" onerror="this.style.opacity=0" />
+      <div><a class="gist-user" href="${PROFILE.links.github}" target="_blank" rel="noopener">@anathayna</a>
+        <small>${esc(sub)} · ${items.length} ${esc(u.skillsItems)}</small></div>
+      <div class="gist-meta"><a href="#${slug("stack")}">💬 ${esc(u.details)}</a><span>★ ${used} ${esc(countLabel)}</span></div>
+    </header>
+    <ul class="gist-grid">
+      ${items.map(([name, icon, color, on]) => `
+        <li class="${on ? "" : "off"}"><span class="chk ${on ? "on" : ""}" aria-hidden="true"></span>${skillIcon(icon, color)}<span>${esc(name)}</span></li>`).join("")}
+    </ul>
+  </section>`;
+}
+
+function renderSkills() {
+  const u = U();
+  return gist(u.skillsLangTitle, u.skillsLangSub, SKILLS.languages, u.skillsInProd) +
+    `<p class="muted small gist-legend">${esc(u.skillsLegend)}</p>` +
+    gist(u.skillsToolsTitle, u.skillsToolsSub, SKILLS.tools, u.skillsInUse);
 }
 
 function renderExperiencia() {
