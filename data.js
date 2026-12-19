@@ -97,7 +97,7 @@ const CONTENT = {
       projectsComment: "/// Alguns projetos que construí — no trabalho e na faculdade.", items: "itens",
       stackComment: "// minha caixa de ferramentas 🧰", stackPrint: "Sempre aprendendo algo novo ✨",
       contactComment: "/* bora conversar? clique nos links 💌 */", availability: "aberta-a-conversas",
-      themeNames: { dark: "Dark+", stars: "Estrelinhas ✨", light: "Light+" },
+      themeNames: { dark: "Dark+", stars: "Dracula ✨", light: "Light+" },
       commits: [
         ["feat", "TotalPass: Mobile Developer Pleno", "2025"],
         ["feat", "enjoei: promoção para iOS Developer Pleno", "2022"],
@@ -273,7 +273,7 @@ const CONTENT = {
       projectsComment: "/// Some things I've built — at work and in college.", items: "items",
       stackComment: "// my toolbox 🧰", stackPrint: "Always learning something new ✨",
       contactComment: "/* let's talk? click the links 💌 */", availability: "open-to-conversations",
-      themeNames: { dark: "Dark+", stars: "Little Stars ✨", light: "Light+" },
+      themeNames: { dark: "Dark+", stars: "Dracula ✨", light: "Light+" },
       commits: [
         ["feat", "TotalPass: Mid-level Mobile Developer", "2025"],
         ["feat", "enjoei: promoted to Mid-level iOS Developer", "2022"],

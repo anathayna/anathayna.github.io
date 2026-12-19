@@ -7,16 +7,21 @@
   --k: #c586c0; --s: #ce9178; --c: #6a9955; --f: #dcdcaa; --t: #4ec9b0; --v: #9cdcfe; --n: #b5cea8; --p: #d4d4d4; --h: #569cd6;
 }
 body[data-theme="stars"] {
-  --bg: #0d0e2b; --side: #11133a; --act: #0a0b24; --title: #0a0b24;
-  --tab: #0f1033; --tab-on: #0d0e2b; --border: #1d1f55; --hover: #1a1c4d; --sel: #23266b;
-  --text: #e6e3ff; --muted: #8f8cc4; --accent: #ff79c6; --status: #6d3bd9; --status-text: #fff;
-  --card: #141647; --line: #5b5a99;
-  --k: #ff79c6; --s: #f1fa8c; --c: #7c7fb8; --f: #50fa7b; --t: #8be9fd; --v: #bd93f9; --n: #ffb86c; --p: #e6e3ff; --h: #ff79c6;
+  /* Dracula + estrelinhas ✨ (tema padrão) */
+  --bg: #282a36; --side: #21222c; --act: #191a21; --title: #191a21;
+  --tab: #21222c; --tab-on: #282a36; --border: #191a21; --hover: #343746; --sel: #44475a;
+  --text: #f8f8f2; --muted: #a0a6c8; --accent: #bd93f9; --status: #bd93f9; --status-text: #191a21;
+  --card: #2f3241; --line: #6272a4;
+  --k: #ff79c6; --s: #f1fa8c; --c: #6272a4; --f: #50fa7b; --t: #8be9fd; --v: #bd93f9; --n: #ffb86c; --p: #f8f8f2; --h: #bd93f9;
 }
 body[data-theme="stars"] .editor {
-  background-image: linear-gradient(rgba(13, 14, 43, .86), rgba(13, 14, 43, .86)), url("assets/stars.gif");
+  background-image: linear-gradient(rgba(40, 42, 54, .8), rgba(40, 42, 54, .8)), url("assets/stars.gif");
   background-size: auto, 350px; background-attachment: local;
 }
+body[data-theme="stars"] .sb-remote { background: #ff79c6; color: #191a21; }
+body[data-theme="stars"] .btn.primary { background: #bd93f9; border-color: #bd93f9; color: #191a21; }
+body[data-theme="stars"] .btn.primary:hover { background: #ff79c6; border-color: #ff79c6; }
+body[data-theme="stars"] button.sb-item:hover, body[data-theme="stars"] a.sb-item:hover { background: rgba(0, 0, 0, .12); }
 body[data-theme="light"] {
   --bg: #ffffff; --side: #f3f3f3; --act: #2c2c2c; --title: #dddddd;
   --tab: #ececec; --tab-on: #ffffff; --border: #e0e0e0; --hover: #e8e8e8; --sel: #e4e6f1;

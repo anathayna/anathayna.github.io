@@ -420,7 +420,7 @@ function runCommand(raw) {
 }
 
 /* ===== tema ===== */
-const THEMES = ["dark", "stars", "light"];
+const THEMES = ["stars", "dark", "light"]; /* o primeiro é o padrão */
 function setTheme(th) {
   document.body.dataset.theme = th;
   try { localStorage.setItem("theme", th); } catch (e) {}
