@@ -25,6 +25,8 @@
   const $id = (id) => document.getElementById(id);
   const canvas = $id("snake"), ctx = canvas.getContext("2d");
   const overlay = $id("gameOverlay"), msg = $id("gameMsg"), startBtn = $id("gameStart");
+  const secretBtn = $id("gameSecret");
+  secretBtn.addEventListener("click", () => window.goSecret && window.goSecret());
   const foodLeft = $id("foodLeft"), bestEl = $id("gameBest"), levelEl = $id("gameLevel");
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -125,7 +127,7 @@
 
   /* ---------- overlay (textos seguem o idioma) ---------- */
   function setOverlay(fn, bKey) {
-    msgFn = fn; btnKey = bKey;
+    msgFn = fn; btnKey = bKey; secretBtn.hidden = true;
     overlay.hidden = !bKey;
     if (bKey) { msg.textContent = fn(); startBtn.textContent = T()[bKey] || bKey; }
   }
@@ -186,6 +188,7 @@
     if (level === LEVELS.length - 1) {
       state = "won"; saveBest(LEVELS.length);
       setOverlay(() => T().gameWinAll || "🌻", "gameAgain");
+      secretBtn.hidden = false; /* 🐸 prêmio: o cantinho secreto */
     } else {
       state = "next"; saveBest(level + 2);
       setOverlay(() => `${T().gameWin || "✨"} → ${(T().gameLevels || [])[level + 1] || ""}`, "gameNext");

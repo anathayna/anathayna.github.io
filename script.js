@@ -233,7 +233,7 @@ function renderContato() {
 function renderReadme() {
   return code(
     L().readme.map((line) =>
-      line.startsWith("#") ? h(line) : line.startsWith("- ") ? p("- ") + esc(line.slice(2)) : esc(line).replace(/`([^`]+)`/g, '<span class="s">`$1`</span>')
+      line.startsWith("<!--") ? c(line) : line.startsWith("#") ? h(line) : line.startsWith("- ") ? p("- ") + esc(line.slice(2)) : esc(line).replace(/`([^`]+)`/g, '<span class="s">`$1`</span>')
     )
   );
 }
@@ -384,7 +384,10 @@ function print(html) {
 const COMMANDS = {
   help: () => print(U().help),
   whoami: () => print(`${esc(PROFILE.name)} — ${esc(L().role)} · ${esc(L().location)}`),
-  ls: () => print(FILES.map((x) => `<a href="#${slug(x.id)}" style="color:${x.icon[1]}">${esc(fname(x.id))}</a>`).join("&nbsp;&nbsp;")),
+  ls: (arg) => print(
+    (arg && arg.includes("a") ? `<a href="kerokero/" class="secret-link">.kerokero/</a>&nbsp;&nbsp;` : "") +
+    FILES.map((x) => `<a href="#${slug(x.id)}" style="color:${x.icon[1]}">${esc(fname(x.id))}</a>`).join("&nbsp;&nbsp;")),
+  cd: (arg) => (/^\.?\/?\.?kerokero\/?$/i.test(arg || "") ? goSecret() : print(`<span class="err">cd: ${esc(arg || "")}: ${esc(U().fileNotFound)}</span>`)),
   open: (arg) => {
     arg = (arg || "").toLowerCase();
     const x = arg && FILES.find((y) => LANGS.some((lg) => CONTENT[lg].files[y.id].toLowerCase().startsWith(arg)) || y.id === arg);
@@ -407,7 +410,24 @@ const COMMANDS = {
   sudo: (a) =>
     print(a && a.includes("hire") ? `${esc(U().sudoOk)} <a href="${PROFILE.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a> 💜` : esc(U().sudoNo)),
 };
+COMMANDS["./kerokero"] = () => goSecret();
 COMMANDS.contact = COMMANDS.contato;
+
+/* ===== 🐸 segredo: ls -a · cd .kerokero · código Konami · zerar o snake ===== */
+function goSecret() {
+  print(LANG === "pt" ? "🐸 kero kero… abrindo o segredo" : "🐸 ribbit… opening the secret");
+  setTimeout(() => (location.href = "kerokero/"), 700);
+}
+window.goSecret = goSecret;
+{
+  const code = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  let pos = 0;
+  document.addEventListener("keydown", (e) => {
+    if (/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) return;
+    pos = (e.key || "").toLowerCase() === code[pos] ? pos + 1 : (e.key || "").toLowerCase() === code[0] ? 1 : 0;
+    if (pos === code.length) { pos = 0; goSecret(); }
+  });
+}
 COMMANDS.theme = COMMANDS.tema;
 COMMANDS.idioma = COMMANDS.lang;
 

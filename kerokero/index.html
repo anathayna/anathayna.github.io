@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🐸 cantinho secreto da ana</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#245edb" />
+  <link rel="icon" type="image/ico" href="../favicon.ico" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="desktop">
+
+    <!-- ícones da área de trabalho -->
+    <nav class="icons" aria-label="Desktop">
+      <a class="icon" href="../" data-t="icPortfolio"><span class="ic">💻</span><span>portfolio.exe</span></a>
+      <button class="icon" data-open="welcome"><span class="ic">🐸</span><span data-t="icWelcome">leia-me.txt</span></button>
+      <button class="icon" data-open="about"><span class="ic">📝</span><span data-t="icAbout">sobre_mim.txt</span></button>
+      <button class="icon" data-open="music"><span class="ic">💿</span><span data-t="icMusic">musicas.wmp</span></button>
+      <button class="icon" data-open="favs"><span class="ic">🎬</span><span data-t="icFavs">favoritos.lnk</span></button>
+      <button class="icon" data-open="wall"><span class="ic">🖼️</span><span data-t="icWall">mural.bmp</span></button>
+      <button class="icon" id="trash"><span class="ic">🗑️</span><span data-t="icTrash">lixeira</span></button>
+    </nav>
+
+    <!-- adesivos espalhados (arraste!) -->
+    <div class="stickers" id="stickers" aria-hidden="true"></div>
+
+    <!-- ===== janela: boas-vindas ===== -->
+    <section class="win" id="w-welcome" data-title="leia-me.txt" style="left:30%;top:7%;width:520px">
+      <header class="bar"><span class="t">🐸 <b data-t="wWelcome">OLHA QUEM ACHOU O SEGREDO!</b></span>
+        <span class="ctl"><button class="mn" aria-label="minimizar"></button><button class="mx" aria-label="maximizar"></button><button class="x" aria-label="fechar"></button></span></header>
+      <div class="body white welcome">
+        <h1 data-t="hello">OLÁ!!!!</h1>
+        <div class="divider">✦ ✧ ✦ 🌻 ✦ ✧ ✦</div>
+        <p data-t="welcome1">você achou meu cantinho secreto 🐸 aqui não tem currículo nem métricas, só as coisas que eu amo.</p>
+        <p data-t="welcome2">as janelas dá pra arrastar, minimizar e fechar. os adesivos também dá pra arrastar. fique à vontade!</p>
+        <div class="row88" id="welcomeButtons"></div>
+      </div>
+    </section>
+
+    <!-- ===== janela: sobre mim ===== -->
+    <section class="win" id="w-about" data-title="sobre_mim.txt" style="left:4%;top:34%;width:330px">
+      <header class="bar"><span class="t">📝 <span data-t="icAbout">sobre_mim.txt</span> - <span data-t="notepad">Bloco de Notas</span></span>
+        <span class="ctl"><button class="mn" aria-label="minimizar"></button><button class="mx" aria-label="maximizar"></button><button class="x" aria-label="fechar"></button></span></header>
+      <div class="menu-row"><span data-t="mFile">Arquivo</span><span data-t="mEdit">Editar</span><span data-t="mFormat">Formatar</span><span data-t="mHelp">Ajuda</span></div>
+      <div class="body notepad" id="aboutText"></div>
+    </section>
+
+    <!-- ===== janela: músicas ===== -->
+    <section class="win" id="w-music" data-title="musicas.wmp" style="right:3%;top:5%;width:330px">
+      <header class="bar"><span class="t">💿 <span data-t="wMusic">Media Player da Ana</span></span>
+        <span class="ctl"><button class="mn" aria-label="minimizar"></button><button class="mx" aria-label="maximizar"></button><button class="x" aria-label="fechar"></button></span></header>
+      <div class="body player">
+        <div class="screen">
+          <div class="viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="marquee"><span id="nowPlaying">♪ BTS ♪</span></div>
+        </div>
+        <div class="controls">
+          <button id="prev" aria-label="anterior">⏮</button><button id="play" aria-label="tocar/pausar">⏸</button><button id="next" aria-label="próxima">⏭</button>
+          <a class="spotify" id="spotify" target="_blank" rel="noopener" data-t="spotify">ouvir no Spotify ↗</a>
+        </div>
+        <ol class="playlist" id="playlist"></ol>
+      </div>
+    </section>
+
+    <!-- ===== janela: favoritos ===== -->
+    <section class="win" id="w-favs" data-title="favoritos.lnk" style="left:38%;top:52%;width:400px">
+      <header class="bar"><span class="t">🎬 <span data-t="wFavs">Meus favoritos</span></span>
+        <span class="ctl"><button class="mn" aria-label="minimizar"></button><button class="mx" aria-label="maximizar"></button><button class="x" aria-label="fechar"></button></span></header>
+      <div class="body">
+        <div class="tabs" role="tablist" id="favTabs"></div>
+        <div class="tabpanel" id="favPanel"></div>
+      </div>
+    </section>
+
+    <!-- ===== janela: mural ===== -->
+    <section class="win" id="w-wall" data-title="mural.bmp" style="right:4%;top:56%;width:360px">
+      <header class="bar"><span class="t">🖼️ <span data-t="wWall">mural.bmp - Paint</span></span>
+        <span class="ctl"><button class="mn" aria-label="minimizar"></button><button class="mx" aria-label="maximizar"></button><button class="x" aria-label="fechar"></button></span></header>
+      <div class="body white wall" id="wall"></div>
+    </section>
+  </div>
+
+  <!-- caixa de diálogo -->
+  <div class="dialog-wrap" id="dialog" hidden>
+    <section class="win dialog">
+      <header class="bar"><span class="t" id="dlgTitle">Lixeira</span><span class="ctl"><button class="x" data-dlg-close aria-label="fechar"></button></span></header>
+      <div class="body dlg-body"><span class="dlg-ico">⚠️</span><p id="dlgText"></p></div>
+      <div class="dlg-btns"><button class="xp-btn" data-dlg-close>OK</button></div>
+    </section>
+  </div>
+
+  <!-- barra de tarefas -->
+  <footer class="taskbar">
+    <button class="start" id="startBtn"><span class="flag">🐸</span><i data-t="start">iniciar</i></button>
+    <div class="start-menu" id="startMenu" hidden>
+      <div class="sm-head"><img src="https://avatars.githubusercontent.com/u/35973778" alt="" width="40" height="40" onerror="this.style.visibility='hidden'" /><b>Ana Thayna</b></div>
+      <ul>
+        <li><a href="../">💻 <span data-t="smPortfolio">voltar ao portfólio</span></a></li>
+        <li><a href="https://github.com/anathayna" target="_blank" rel="noopener">🐙 GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/anathaynafranca" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+        <li><a href="https://open.spotify.com/user/22prktxbbzv476kqemxclmwri" target="_blank" rel="noopener">🎧 Spotify</a></li>
+        <li><button id="smLang">🌐 <span data-t="smLang">English</span></button></li>
+      </ul>
+      <div class="sm-foot"><a href="../" class="off">⏻ <span data-t="smOff">desligar</span></a></div>
+    </div>
+    <div class="tasks" id="tasks"></div>
+    <div class="tray"><button id="langBtn" title="idioma">EN</button><span>🔊</span><span id="clock">00:00</span></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -167,7 +167,8 @@ const CONTENT = {
       "- Ctrl/⌘ + ` · mostrar/ocultar terminal",
       "- Ctrl/⌘ + Shift + F · pesquisar em todos os arquivos", "",
       "## Terminal", "",
-      "Experimente `help`, `whoami`, `ls`, `open projetos`, `lang en` e `sudo hire-ana`.",
+      "Experimente `help`, `whoami`, `ls`, `open projetos`, `lang en` e `sudo hire-ana`.", "",
+      "<!-- psst… tem um segredo escondido por aqui. dica: nem todo arquivo aparece no `ls` 🐸 -->",
     ],
     experience: [
       {
@@ -348,7 +349,8 @@ const CONTENT = {
       "- Ctrl/⌘ + ` · show/hide terminal",
       "- Ctrl/⌘ + Shift + F · search across all files", "",
       "## Terminal", "",
-      "Try `help`, `whoami`, `ls`, `open projects`, `lang pt` and `sudo hire-ana`.",
+      "Try `help`, `whoami`, `ls`, `open projects`, `lang pt` and `sudo hire-ana`.", "",
+      "<!-- psst… there is a secret hidden around here. hint: not every file shows up in `ls` 🐸 -->",
     ],
     experience: [
       {

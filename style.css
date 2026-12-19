@@ -307,3 +307,8 @@ body.game-hidden .gamebar { display: none; }
   .title-search { width: 46vw; left: 12px; transform: none; }
   .gamebar { position: fixed; top: 34px; bottom: 22px; right: 0; z-index: 20; width: min(300px, 86vw); box-shadow: -8px 0 24px rgba(0, 0, 0, .4); }
 }
+
+/* ===== 🐸 segredo ===== */
+.secret-link { color: var(--f) !important; }
+.game-secret { background: none; border: 1px dashed var(--f); color: var(--f); padding: 5px 12px; border-radius: 6px; font-size: 12px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
