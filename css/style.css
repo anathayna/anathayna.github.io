@@ -15,7 +15,7 @@ body[data-theme="stars"] {
   --k: #ff79c6; --s: #f1fa8c; --c: #6272a4; --f: #50fa7b; --t: #8be9fd; --v: #bd93f9; --n: #ffb86c; --p: #f8f8f2; --h: #bd93f9;
 }
 body[data-theme="stars"] .editor {
-  background-image: linear-gradient(rgba(40, 42, 54, .8), rgba(40, 42, 54, .8)), url("assets/stars.gif");
+  background-image: linear-gradient(rgba(40, 42, 54, .8), rgba(40, 42, 54, .8)), url("../assets/images/stars.gif");
   background-size: auto, 350px; background-attachment: local;
 }
 body[data-theme="stars"] .sb-remote { background: #ff79c6; color: #191a21; }
