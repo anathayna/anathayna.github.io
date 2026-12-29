@@ -565,8 +565,6 @@ window.addEventListener("hashchange", () => openFile(idFromSlug(location.hash.sl
 /* ===== início ===== */
 if ($("#age")) $("#age").textContent = age;
 try { const th = localStorage.getItem("theme-v2"); if (THEMES.includes(th)) document.body.dataset.theme = th; } catch (e) {}
-if (window.innerWidth < 760) document.body.classList.add("term-hidden");
-if (window.innerWidth < 1200) document.body.classList.add("game-hidden");
 syncLayout();
 applyUI();
 buildExtensions();
