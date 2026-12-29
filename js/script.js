@@ -320,7 +320,6 @@ function applyUI() {
   document.documentElement.lang = LANG === "pt" ? "pt-BR" : "en";
   $$("[data-i18n]").forEach((el) => (el.textContent = u[el.dataset.i18n]));
   $$("[data-i18n-ph]").forEach((el) => (el.placeholder = u[el.dataset.i18nPh]));
-  $$(".term-tabs > span").forEach((el, i) => (el.textContent = u.termTabs[i]));
   $("#langLabel").textContent = LANG === "pt" ? "EN" : "PT";
   $("#langBtn").title = LANG === "pt" ? "Switch to English" : "Mudar para português";
 }
@@ -432,7 +431,7 @@ COMMANDS.idioma = COMMANDS.lang;
 
 function runCommand(raw) {
   const line = raw.trim();
-  print(`<span class="prompt">ana@thayna</span> <span class="path">~/portfolio</span> $ ${esc(line)}`);
+  print(`<span class="prompt">@anathayna</span> <span class="path">~/portfolio</span> $ ${esc(line)}`);
   if (!line) return;
   const [cmd, ...rest] = line.split(/\s+/);
   const fn = COMMANDS[cmd.toLowerCase()];
