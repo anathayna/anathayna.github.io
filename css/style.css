@@ -182,7 +182,7 @@ body.term-hidden .terminal { display: none; }
 .statusbar { height: 22px; flex: none; background: var(--status); color: var(--status-text); display: flex; justify-content: space-between; font-size: 12px; }
 .sb-left, .sb-right { display: flex; }
 .sb-item { padding: 0 8px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-.sb-remote { background: #16825d; padding: 0 10px; }
+.sb-remote { width: 48px; padding: 0; justify-content: center; background: #16825d; } /* mesma largura da .activitybar */
 
 /* ===== paleta ===== */
 .palette-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .25); }
@@ -213,7 +213,6 @@ body.term-hidden .terminal { display: none; }
 /* ===== ícones das linguagens ===== */
 .ficon { font-size: 15px; font-weight: 400; }
 .act i { font-size: 22px; color: #fff; }
-.sb-item i { font-size: 14px; }
 .sb-item svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 14px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 4px; font-size: 13px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
