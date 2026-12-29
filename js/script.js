@@ -318,7 +318,6 @@ function buildCommits() {
 function applyUI() {
   const u = U();
   document.documentElement.lang = LANG === "pt" ? "pt-BR" : "en";
-  $(".menu").innerHTML = u.menu.map((m, i) => `<span class="${i >= 4 ? "hide-sm" : ""}">${esc(m)}</span>`).join("");
   $$("[data-i18n]").forEach((el) => (el.textContent = u[el.dataset.i18n]));
   $$("[data-i18n-ph]").forEach((el) => (el.placeholder = u[el.dataset.i18nPh]));
   $$(".term-tabs > span").forEach((el, i) => (el.textContent = u.termTabs[i]));

@@ -54,8 +54,6 @@ kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 
 .traffic span { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
 .traffic span:nth-child(2) { background: #febc2e; }
 .traffic span:nth-child(3) { background: #28c840; }
-.menu { display: flex; gap: 12px; }
-.menu span { cursor: default; }
 .title-search {
   position: absolute; left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -197,7 +195,7 @@ body.term-hidden .terminal { display: none; }
 /* ===== responsivo ===== */
 @media (max-width: 1000px) { .hide-sm { display: none !important; } }
 @media (max-width: 760px) {
-  .menu, .traffic { display: none; }
+  .traffic { display: none; }
   .title-search { width: 70vw; }
   .sidebar { display: none; position: fixed; top: 34px; bottom: 22px; left: 48px; z-index: 20; width: min(280px, 75vw); box-shadow: 8px 0 24px rgba(0, 0, 0, .4); }
   body.sidebar-open .sidebar { display: block; }

@@ -72,7 +72,6 @@ const CONTENT = {
       stack: "stack.dart", formacao: "formacao.yml", contato: "contato.css", readme: "README.md",
     },
     ui: {
-      menu: ["Arquivo", "Editar", "Seleção", "Ver", "Ir", "Terminal", "Ajuda"],
       explorer: "Explorador", timeline: "LINHA DO TEMPO", search: "Pesquisar",
       searchPh: "Pesquisar (ex.: Swift, Rive, OAuth)", searchMin: "Digite pelo menos 2 letras.", noResults: "Nenhum resultado.",
       git: "Controle do código-fonte", gitSub: "main · histórico de carreira", extensions: "Extensões instaladas",
@@ -254,7 +253,6 @@ const CONTENT = {
       stack: "stack.dart", formacao: "education.yml", contato: "contact.css", readme: "README.md",
     },
     ui: {
-      menu: ["File", "Edit", "Selection", "View", "Go", "Terminal", "Help"],
       explorer: "Explorer", timeline: "TIMELINE", search: "Search",
       searchPh: "Search (e.g. Swift, Rive, OAuth)", searchMin: "Type at least 2 characters.", noResults: "No results.",
       git: "Source Control", gitSub: "main · career history", extensions: "Installed extensions",
