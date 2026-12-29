@@ -321,7 +321,7 @@ function applyUI() {
   $$("[data-i18n]").forEach((el) => (el.textContent = u[el.dataset.i18n]));
   $$("[data-i18n-ph]").forEach((el) => (el.placeholder = u[el.dataset.i18nPh]));
   $$(".term-tabs > span").forEach((el, i) => (el.textContent = u.termTabs[i]));
-  $("#langBtn").textContent = LANG === "pt" ? "🌐 EN" : "🌐 PT";
+  $("#langLabel").textContent = LANG === "pt" ? "EN" : "PT";
   $("#langBtn").title = LANG === "pt" ? "Switch to English" : "Mudar para português";
 }
 

@@ -213,7 +213,8 @@ body.term-hidden .terminal { display: none; }
 /* ===== ícones das linguagens ===== */
 .ficon { font-size: 15px; font-weight: 400; }
 .act i { font-size: 22px; color: #fff; }
-.sb-item i { font-size: 12px; }
+.sb-item i { font-size: 14px; }
+.sb-item svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 14px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 4px; font-size: 13px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
 .btn i { font-size: 16px; }
